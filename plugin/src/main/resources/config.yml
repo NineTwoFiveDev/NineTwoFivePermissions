@@ -1,0 +1,26 @@
+# NineTwoFivePermissions configuration. Run /perm reload after editing (storage changes need a restart).
+
+# This server's name, used by server=<name> contexts. Leave as global if you run one server.
+server: global
+
+# The group every player is in when they have no other group. It is created automatically.
+default-group: default
+
+# Give the children of plugin.yml parent permissions too. For example, granting ntfbanking.player
+# also grants ntfbanking.balance, ntfbanking.pay and ntfbanking.baltop.
+expand-child-permissions: true
+
+storage:
+  # sqlite (a file in this folder) or mysql (MySQL or MariaDB). Every change is saved right away,
+  # in the background.
+  type: sqlite
+  table-prefix: ntfp_
+  sqlite:
+    file: permissions.db
+  mysql:
+    host: localhost
+    port: 3306
+    database: minecraft
+    user: minecraft
+    password: ""
+    pool-size: 4

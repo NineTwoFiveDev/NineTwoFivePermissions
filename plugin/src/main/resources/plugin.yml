@@ -1,0 +1,34 @@
+name: NineTwoFivePermissions
+version: '${version}'
+main: dev.ninetwofive.permissions.PermissionsPlugin
+api-version: '1.21.4'
+description: Groups, permissions, prefixes, suffixes and meta. Replaces LuckPerms.
+authors: [NineTwoFiveDev]
+# Snapshots are swapped atomically and storage runs on its own thread, so this is region-safe.
+folia-supported: true
+# Load before every other plugin so their permission checks already see our data.
+load: STARTUP
+softdepend:
+  - PlaceholderAPI
+
+commands:
+  perm:
+    description: Manage groups, player permissions and tracks.
+    usage: /<command> help
+    aliases: [np, ntfperms, perms]
+
+permissions:
+  ntfperms.admin:
+    description: Everything, including reload, sync, import and export.
+    default: op
+    children:
+      ntfperms.edit: true
+      ntfperms.view: true
+  ntfperms.edit:
+    description: Change groups, players and tracks; promote and demote.
+    default: op
+    children:
+      ntfperms.view: true
+  ntfperms.view:
+    description: See groups, players and tracks, and check permissions.
+    default: op
