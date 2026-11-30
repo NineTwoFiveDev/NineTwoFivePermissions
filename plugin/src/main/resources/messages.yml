@@ -1,0 +1,78 @@
+# NineTwoFivePermissions messages, in MiniMessage format: https://docs.advntr.dev/minimessage/format.html
+# Set a message to "" to hide it. <prefix> inserts the prefix below.
+
+prefix: "<dark_gray>[<gold>Perms</gold>]</dark_gray> "
+
+help: |-
+  <gold><bold>NineTwoFivePermissions</bold></gold>
+  <yellow>/<label> user \<player> info</yellow> <gray>- groups, prefix and nodes
+  <yellow>/<label> user \<player> permission set \<node> [true|false] [world=\<world>]</yellow>
+  <yellow>/<label> user \<player> permission settemp \<node> \<true|false> \<duration></yellow>
+  <yellow>/<label> user \<player> permission unset|check \<node></yellow>
+  <yellow>/<label> user \<player> parent add|remove|set \<group></yellow> <gray>- or addtemp \<group> \<duration>
+  <yellow>/<label> user \<player> meta setprefix|setsuffix \<priority> \<text></yellow>
+  <yellow>/<label> user \<player> meta set \<key> \<value></yellow> <gray>- e.g. basics.homes 5
+  <yellow>/<label> group \<group> ...</yellow> <gray>- the same, plus setweight \<n> and members
+  <yellow>/<label> creategroup \<name> [weight]</yellow> <gray>|</gray> <yellow>deletegroup \<name></yellow> <gray>|</gray> <yellow>listgroups</yellow>
+  <yellow>/<label> createtrack \<name> \<groups...></yellow> <gray>|</gray> <yellow>promote|demote \<player> \<track></yellow>
+  <yellow>/<label> export [name]</yellow> <gray>|</gray> <yellow>import \<file></yellow> <gray>|</gray> <yellow>sync</yellow> <gray>|</gray> <yellow>reload</yellow> <gray>|</gray> <yellow>info</yellow>
+
+no-permission: "<prefix><red>You do not have permission to do that."
+usage: "<prefix><red>Usage: <white><usage>"
+invalid: "<prefix><red><error>"
+error: "<prefix><red>Something went wrong (<error>). Details are in the console."
+save-failed: "<prefix><red>The change to <target> is live, but saving it failed. See the console."
+unknown-player: "<prefix><red>No player named <white><input></white> has joined this server."
+unknown-group: "<prefix><red>There is no group named <white><input></white>."
+unknown-track: "<prefix><red>There is no track named <white><input></white>."
+
+plugin-info: "<prefix><gold>NineTwoFivePermissions <version></gold><gray>: <white><groups></white> groups, <white><tracks></white> tracks, <white><players></white> players online, <white><storage></white> storage, <white><mode></white> mode."
+reloaded: "<prefix><green>Reloaded config.yml and messages.yml."
+synced: "<prefix><green>Reloaded groups, tracks and online players from storage."
+exported: "<prefix><green>Saved <white><file></white> with every group, track and <white><players></white> players."
+imported: "<prefix><green>Imported <white><groups></white> groups, <white><players></white> players and <white><tracks></white> tracks."
+import-missing: "<prefix><red><white><file></white> does not exist."
+
+info-header: "<prefix><gold><type> <white><target></white>"
+info-line: "<gray><label>: <white><value>"
+info-nodes: "<gray>Nodes (<white><count></white>):"
+info-node: "<dark_gray> - <green><node></green><gray><extra>"
+info-node-negated: "<dark_gray> - <red>-<node></red><gray><extra>"
+
+node-set: "<prefix><green>Set <white><node></white> to <white><value></white> on <white><target></white><context>."
+node-set-temp: "<prefix><green>Set <white><node></white> to <white><value></white> on <white><target></white><context> for <white><duration></white>."
+node-unset: "<prefix><green>Removed <white><node></white> from <white><target></white><context>."
+node-missing: "<prefix><yellow><target> does not have <white><node></white><context>."
+check-result: "<prefix><white><target></white><gray>: <white><node></white> is <white><value></white><gray><detail>"
+
+parent-added: "<prefix><green><white><target></white> now inherits <white><group></white><context><time>."
+parent-set: "<prefix><green><white><target></white> is now only in <white><group></white><context>."
+parent-removed: "<prefix><green><white><target></white> no longer inherits <white><group></white><context>."
+parent-missing: "<prefix><yellow><target> does not inherit <white><group></white><context>."
+
+affix-set: "<prefix><green>Set <type> <white><text></white> at priority <white><priority></white> on <white><target></white><context>."
+affix-removed: "<prefix><green>Removed <white><count></white> <type>(es) from <white><target></white><context>."
+affix-missing: "<prefix><yellow><target> has no matching <type><context>."
+meta-set: "<prefix><green>Set meta <white><key></white> = <white><value></white> on <white><target></white><context>."
+meta-unset: "<prefix><green>Removed meta <white><key></white> from <white><target></white><context>."
+meta-missing: "<prefix><yellow><target> has no meta <white><key></white><context>."
+weight-set: "<prefix><green><white><target></white> now has weight <white><weight></white>."
+holder-cleared: "<prefix><green>Removed all <white><count></white> nodes from <white><target></white>."
+members: "<prefix><gold><group></gold> <gray>(<count>): <white><players>"
+members-none: "<prefix><yellow>No players are directly in <white><group></white>."
+
+group-created: "<prefix><green>Created group <white><group></white> with weight <white><weight></white>."
+group-exists: "<prefix><yellow>Group <white><group></white> already exists."
+group-deleted: "<prefix><green>Deleted group <white><group></white>."
+groups-header: "<prefix><gold>Groups (<count>), highest weight first:"
+groups-line: "<dark_gray> - <white><group></white> <gray>weight <weight></gray> <affix>"
+
+track-saved: "<prefix><green>Track <white><track></white>: <groups>"
+track-deleted: "<prefix><green>Deleted track <white><track></white>."
+tracks-header: "<prefix><gold>Tracks (<count>):"
+tracks-line: "<dark_gray> - <white><track></white><gray>: <groups>"
+promoted: "<prefix><green>Promoted <white><player></white> to <white><group></white> on <track>."
+promote-top: "<prefix><yellow><player> is already at the top of <track>."
+demoted: "<prefix><green>Demoted <white><player></white> to <white><group></white> on <track>."
+demoted-off: "<prefix><green>Removed <white><player></white> from <white><group></white>, the bottom of <track>."
+not-on-track: "<prefix><yellow><player> is not on <track>."
